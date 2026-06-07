@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "node .cursor/hooks/guard-product-code.mjs",
+        "matcher": "Write|StrReplace|Delete",
+        "failClosed": false
+      }
+    ]
+  }
+}

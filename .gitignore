@@ -1,0 +1,8 @@
+# Trabajo volátil del arnés de agentes (se regenera en cada requerimiento)
+system/work/*
+
+# Dependencias y build (futuro frontend)
+node_modules/
+dist/
+.env
+.env.*

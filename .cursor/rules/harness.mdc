@@ -1,0 +1,35 @@
+---
+description: Activa el arnés de agentes antes de modificar código de producto
+alwaysApply: true
+---
+
+# Arnés BranchGPT — guardrail
+
+## Agent mode + código de producto
+
+Si el mensaje implica modificar `src/` o `index.html`:
+
+1. **No escribas código** hasta confirmación del usuario.
+2. Pregunta: *«¿Activo el arnés (alineación → implementación)? Por defecto sí; di «sin pipeline» para excepción.»*
+3. Tras confirmación → invoca **`coordinador-alineamiento`** (no hagas alineación tú mismo).
+4. Tras `alineacion.md` + confirmación → invoca **`coordinador-implementacion`**.
+
+## Ask mode
+
+Solo lectura. No modificar archivos.
+
+## Consulta sin arnés
+
+Permitido solo si el usuario dice explícitamente **«sin pipeline»**, **«consulta rápida»** o **«solo explícame»**. Aun así, evita tocar `src/` e `index.html`.
+
+## Retomar trabajo
+
+Antes de crear un req nuevo, revisa `system/requerimientos/` por un `meta.md` con estado `alineado` o `en_progreso` sobre el mismo tema.
+
+## Candado técnico
+
+El hook `guard-product-code` bloquea escrituras en producto salvo pipeline en paso **3-desarrollador** o **4-qa** (`system/work/objetivos.md` + `meta.md` del req activo).
+
+## Excepciones sin pipeline
+
+Cambios en tooling/config: `package.json`, `vite.config.ts`, `vitest.config.ts`, `tsconfig.*`, `.cursor/`, `system/`, docs raíz.
